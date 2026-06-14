@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes"/>
+<meta name="author" content="Abhishek Sharma"/>
+<meta name="description" content="Discover a skilled Software Engineer and UI/UX Designer, renowned for creating impactful software that achieves exceptional results."/>
+<meta name="keywords" content="Abhishek,Abhishek Sharma,Designer,Developer,Software Engineer,Web Development,Frontend Developer,Next.js Developer,UI/UX Designer,React Developer"/>
+<meta name="theme-color" content="#000000"/>
+<meta property="og:title" content="Abhishek Sharma — Software Engineer | UI/UX Designer"/>
+<meta property="og:description" content="Discover a skilled Software Engineer and UI/UX Designer, renowned for creating impactful software that achieves exceptional results."/>
+<meta property="og:type" content="website"/>
+<title>Abhishek Sharma — Software Engineer | UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111111;
+  --bg3:#1a1a1a;
+  --border:#222;
+  --text:#f0f0f0;
+  --muted:#888;
+  --accent:#e8ff47;
+  --accent2:#ffffff;
+  --font-display:'Bricolage Grotesque',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;min-height:100vh}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--text);cursor:pointer;letter-spacing:-0.5px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+
+/* HERO */
+.hero{padding:160px 40px 100px;max-width:1200px;margin:0 auto}
+.hero-tag{font-size:0.85rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:28px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-desc{color:var(--muted);font-size:1.1rem;max-width:580px;margin-bottom:40px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:100px;font-weight:600;font-size:0.9rem;cursor:pointer;text-decoration:none;transition:all 0.2s border:none}
+.btn-primary{background:var(--text);color:#000}
+.btn-primary:hover{background:var(--accent)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--text)}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;margin:60px 0 0}
+.marquee-track{display:flex;gap:40px;white-space:nowrap;animation:marquee 20s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:12px}
+.marquee-item::before{content:'✦';color:var(--accent);font-size:0.7rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.section-label{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:60px}
+.section-title span{color:var(--accent)}
+
+/* ABOUT STRIP */
+.about-strip{background:var(--bg2);padding:80px 40px;overflow:hidden}
+.about-strip-inner{max-width:1200px;margin:0 auto}
+.about-big-text{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.4;letter-spacing:-0.02em;color:var(--text)}
+.about-big-text strong{color:var(--accent)}
+
+/* PROJECTS GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.project-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform 0.2s,border-color 0.2s;text-decoration:none;display:block}
+.project-card:hover{transform:translateY(-4px);border-color:#444}
+.project-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.project-card-body{padding:20px}
+.project-card-tags{display:flex;gap:8px;margin-bottom:10px}
+.tag{font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.project-card-title{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.project-card-year{font-size:0.82rem;color:var(--muted)}
+
+/* EXPERTISE */
+.expertise-tabs{display:flex;gap:16px;margin-bottom:40px;flex-wrap:wrap}
+.tab-btn{padding:10px 22px;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--font-body);font-size:0.88rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.tab-btn.active,.tab-btn:hover{border-color:var(--text);color:var(--text)}
+.expertise-content{display:none}
+.expertise-content.active{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.expertise-content img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.expertise-desc{font-size:1rem;color:var(--muted);line-height:1.8}
+
+/* SKILLS MARQUEE */
+.skills-row{overflow:hidden;padding:14px 0}
+.skills-track{display:flex;gap:16px;animation:marquee 25s linear infinite}
+.skills-track.reverse{animation-direction:reverse}
+.skill-chip{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:100px;white-space:nowrap;font-size:0.83rem;font-weight:500}
+.skill-chip img{width:20px;height:20px;object-fit:contain}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.testimonial-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color 0.2s}
+.testimonial-card:hover{border-color:#444}
+.testimonial-author{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.testimonial-author img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.testimonial-name{font-weight:600;font-size:0.93rem}
+.testimonial-role{font-size:0.78rem;color:var(--muted)}
+.testimonial-text{font-size:0.88rem;color:var(--muted);line-height:1.7}
+
+/* CTA SECTION */
+.cta-section{text-align:center;padding:120px 40px;background:var(--bg2);border-top:1px solid var(--border)}
+.cta-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;background:rgba(232,255,71,0.1);border:1px solid rgba(232,255,71,0.3);color:var(--accent);font-size:0.8rem;font-weight:600;margin-bottom:24px}
+.cta-badge::before{content:'';width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.cta-section h2{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:36px}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-social{display:flex;gap:16px}
+.footer-social a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
+.footer-social a:hover{color:var(--text)}
+.footer-copy{font-size:0.82rem;color:var(--muted)}
+
+/* ABOUT PAGE */
+.about-hero{padding:140px 40px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-hero-img{position:relative}
+.about-hero-img img{width:100%;border-radius:16px;aspect-ratio:4/5;object-fit:cover}
+.rotating-badge{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px}
+.rotating-badge svg{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.experience-items{margin-top:60px}
+.exp-item{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 0;border-bottom:1px solid var(--border)}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700}
+.exp-company{font-size:0.85rem;color:var(--accent);margin-top:4px}
+.exp-period{font-size:0.83rem;color:var(--muted);text-align:right}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.process-item{background:var(--bg);padding:28px 24px}
+.process-num{font-family:var(--font-display);font-size:0.78rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;margin-bottom:16px}
+.process-title{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:8px}
+.process-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
+
+/* AWARDS */
+.awards-list{list-style:none}
+.award-item{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+.award-item:first-child{border-top:1px solid var(--border)}
+.award-name{font-family:var(--font-display);font-weight:700}
+.award-date{color:var(--muted);font-size:0.85rem}
+
+/* COMMUNITY */
+.community-stats{display:flex;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.stat-box{text-align:center;padding:30px 40px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;flex:1;min-width:140px}
+.stat-num{font-family:var(--font-display);font-size:2.5rem;font-weight:800;color:var(--accent)}
+.stat-label{color:var(--muted);font-size:0.85rem;margin-top:4px}
+.community-perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:40px}
+.perk-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px}
+.perk-title{font-weight:700;margin-bottom:8px}
+.perk-desc{font-size:0.85rem;color:var(--muted)}
+
+/* CONTACT PAGE */
+.contact-wrap{padding:140px 40px 80px;max-width:1200px;margin:0 auto}
+.faq-list{list-style:none;margin-top:0}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:24px 0;cursor:pointer;font-family:var(--font-display);font-size:1.1rem;font-weight:700;gap:20px}
+.faq-question span{color:var(--accent);font-size:1.2rem;transition:transform 0.3s;flex-shrink:0}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.faq-answer p{color:var(--muted);padding-bottom:24px;font-size:0.95rem;line-height:1.7}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+.faq-item.open .faq-answer{max-height:200px}
+
+/* PROJECTS PAGE FILTER */
+.filter-bar{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap;align-items:center}
+.filter-btn{padding:8px 20px;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:var(--font-body)}
+.filter-btn.active,.filter-btn:hover{border-color:var(--text);color:var(--text)}
+.search-box{margin-left:auto;background:var(--bg2);border:1px solid var(--border);border-radius:100px;padding:8px 18px;color:var(--text);font-size:0.85rem;outline:none;font-family:var(--font-body);width:200px}
+.search-box::placeholder{color:var(--muted)}
+.search-box:focus{border-color:#555}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  .nav-links{gap:18px}
+  .hero{padding:120px 20px 80px}
+  .section{padding:60px 20px}
+  .about-hero{grid-template-columns:1fr;gap:40px;padding:120px 20px 60px}
+  .expertise-content.active{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:30px 20px}
+  .contact-wrap{padding:120px 20px 60px}
+  .cta-section{padding:80px 20px}
+  .about-strip{padding:50px 20px}
+  .community-stats{gap:16px}
+}
+
+.hero{position:relative;overflow:hidden}
+
+to{
+transform:translateX(200px);
+}
+}
+
+
+
+/* =========================
+   FORCE GLASS THEME
+========================= */
+
+body{
+background:#050505 !important;
+}
+
+section,
+main,
+article,
+aside{
+background:transparent !important;
+}
+
+/* All cards */
+[class*="card"],
+[class*="project"],
+[class*="testimonial"],
+[class*="skill"],
+[class*="about"],
+[class*="contact"]{
+background:rgba(255,255,255,.03) !important;
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+}
+
+/* Hero */
+.hero{
+background:transparent !important;
+}
+
+/* Footer */
+footer{
+background:rgba(255,255,255,.03) !important;
+backdrop-filter:blur(18px);
+}
+
+/* Navbar */
+header,
+nav{
+background:rgba(0,0,0,.15) !important;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+}
+
+/* Generic containers */
+div{
+background-color:transparent;
+}
+
+/* Keep text visible */
+h1,h2,h3,h4,h5,h6,p,a,span{
+position:relative;
+z-index:5;
+}
+
+
+</style>
+
+<link rel="stylesheet" href="css/effects.css">
+</head>
+
+<body>
+
+
+
+<style>
+#strands-canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-998;
+pointer-events:none;
+opacity:.8;
+}
+
+
+/* =========================
+   FORCE GLASS THEME
+========================= */
+
+body{
+background:#050505 !important;
+}
+
+section,
+main,
+article,
+aside{
+background:transparent !important;
+}
+
+/* All cards */
+[class*="card"],
+[class*="project"],
+[class*="testimonial"],
+[class*="skill"],
+[class*="about"],
+[class*="contact"]{
+background:rgba(255,255,255,.03) !important;
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+}
+
+/* Hero */
+.hero{
+background:transparent !important;
+}
+
+/* Footer */
+footer{
+background:rgba(255,255,255,.03) !important;
+backdrop-filter:blur(18px);
+}
+
+/* Navbar */
+header,
+nav{
+background:rgba(0,0,0,.15) !important;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+}
+
+/* Generic containers */
+div{
+background-color:transparent;
+}
+
+/* Keep text visible */
+h1,h2,h3,h4,h5,h6,p,a,span{
+position:relative;
+z-index:5;
+}
+
+
+</style>
+
+<script>
+(function(){
+const canvas=document.getElementById('strands-canvas');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+const colors=[
+"#F97316",
+"#7C3AED",
+"#06B6D4"
+];
+
+const strands=[];
+
+for(let i=0;i<3;i++){
+strands.push({
+offset:i*2,
+color:colors[i]
+});
+}
+
+function draw(t){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+strands.forEach((s,i)=>{
+
+ctx.beginPath();
+
+for(let x=0;x<canvas.width;x+=5){
+
+const y=
+canvas.height/2+
+Math.sin(x*0.005+t*0.001+s.offset)*120+
+Math.cos(x*0.002+t*0.0007+s.offset)*50;
+
+if(x===0){
+ctx.moveTo(x,y);
+}else{
+ctx.lineTo(x,y);
+}
+}
+
+ctx.strokeStyle=s.color;
+ctx.lineWidth=6;
+
+ctx.shadowBlur=30;
+ctx.shadowColor=s.color;
+
+ctx.stroke();
+
+});
+
+requestAnimationFrame(draw);
+}
+
+requestAnimationFrame(draw);
+})();
+</script>
+
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="navigate('home')">A<span>S</span></div>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" id="nav-home">Home</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About</a></li>
+    <li><a onclick="navigate('projects')" id="nav-projects">Projects</a></li>
+    <li><a onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  
+
+<section class="hero">
+
+
+
+
+
+    <p class="hero-tag">Hey! It's me Abhishek,</p>
+    <h1>Crafting purpose driven experiences that <em>inspire & engage.</em></h1>
+    <p class="hero-desc">I work with brands globally to build pixel-perfect, engaging, and accessible digital experiences that drive results and achieve business goals.</p>
+    <a class="btn btn-primary" onclick="navigate('about')">Know me better →</a>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Websites</span>
+      <span class="marquee-item">Designing</span>
+      <span class="marquee-item">Graphics</span>
+      <span class="marquee-item">Animations</span>
+      <span class="marquee-item">Community</span>
+      <span class="marquee-item">Development</span>
+      <span class="marquee-item">Mentor</span>
+      <span class="marquee-item">Websites</span>
+      <span class="marquee-item">Designing</span>
+      <span class="marquee-item">Graphics</span>
+      <span class="marquee-item">Animations</span>
+      <span class="marquee-item">Community</span>
+      <span class="marquee-item">Development</span>
+      <span class="marquee-item">Mentor</span>
+    </div>
+  </div>
+
+  <!-- About strip -->
+  <div class="about-strip">
+    <div class="about-strip-inner">
+      <p class="section-label">About Me</p>
+      <p class="about-big-text">I'm <strong>Abhishek Sharma</strong>, with over <strong>5+ years</strong> of experience in design & development with strong focus on producing high quality & impactful digital experiences. I have worked with some of the most innovative industry leaders to help build their top-notch products.</p>
+    </div>
+  </div>
+
+  <!-- Selected Projects -->
+  <section class="section">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Selected<span>Projects</span></h2>
+    <p style="color:var(--muted);margin-bottom:40px;margin-top:-40px">Here's a curated selection showcasing my expertise and the achieved results.</p>
+    <div class="projects-grid">
+      <a class="project-card" onclick="navigate('projects')">
+        <img src="https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fcodescreenshot.webp&w=1200&q=75" alt="Code Screenshot" loading="lazy"/>
+        <div class="project-card-body">
+          <div class="project-card-tags"><span class="tag">Development</span><span class="tag">Design</span></div>
+          <div class="project-card-title">Code Screenshot</div>
+          <div class="project-card-year">2024</div>
+        </div>
+      </a>
+      <a class="project-card" onclick="navigate('projects')">
+        <img src="https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fsnapalyzer.webp&w=1200&q=75" alt="Snapalyzer" loading="lazy"/>
+        <div class="project-card-body">
+          <div class="project-card-tags"><span class="tag">Development</span><span class="tag">Design</span></div>
+          <div class="project-card-title">Snapalyzer</div>
+          <div class="project-card-year">2024</div>
+        </div>
+      </a>
+      <a class="project-card" onclick="navigate('projects')">
+        <img src="https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fcollabxweb.webp&w=1200&q=75" alt="Collabxweb" loading="lazy"/>
+        <div class="project-card-body">
+          <div class="project-card-tags"><span class="tag">Development</span><span class="tag">Design</span></div>
+          <div class="project-card-title">Collabxweb</div>
+          <div class="project-card-year">2022</div>
+        </div>
+      </a>
+      <a class="project-card" onclick="navigate('projects')">
+        <img src="https://devrajchatribin.com/_next/image?url=%2Fprojects%2Findicov.webp&w=1200&q=75" alt="IndiCov" loading="lazy"/>
+        <div class="project-card-body">
+          <div class="project-card-tags"><span class="tag">Development</span><span class="tag">Design</span></div>
+          <div class="project-card-title">IndiCov</div>
+          <div class="project-card-year">2021</div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a class="btn btn-outline" onclick="navigate('projects')">View All Projects →</a>
+    </div>
+  </section>
+
+  <!-- Areas of Expertise -->
+  <section class="section" style="padding-top:0">
+    <p class="section-label">Speciality</p>
+    <h2 class="section-title">Areas of<span>Expertise</span></h2>
+    <div class="expertise-tabs">
+      <button class="tab-btn active" onclick="showTab('development',this)">Development</button>
+      <button class="tab-btn" onclick="showTab('design',this)">UI/UX Design</button>
+      <button class="tab-btn" onclick="showTab('branding',this)">Branding</button>
+    </div>
+    <div class="expertise-content active" id="tab-development">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;margin-bottom:16px">Building robust digital products</h3>
+        <p class="expertise-desc">From scalable frontends with React and Next.js to full-stack applications with Node and databases — I craft code that's clean, performant, and maintainable. I specialise in creating fast, accessible web experiences that users love.</p>
+      </div>
+      <img src="https://devrajchatribin.com/_next/image?url=%2Fimages%2Fdevelopment.avif&w=1200&q=75" alt="Development" loading="lazy"/>
+    </div>
+    <div class="expertise-content" id="tab-design">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;margin-bottom:16px">Designing with purpose & precision</h3>
+        <p class="expertise-desc">I combine user research with sharp visual thinking to create interfaces that feel intuitive and delightful. From wireframes to high-fidelity Figma prototypes, every pixel is intentional and every flow is validated.</p>
+      </div>
+      <img src="https://devrajchatribin.com/_next/image?url=%2Fimages%2Fdesigning.avif&w=1200&q=75" alt="UI/UX Design" loading="lazy"/>
+    </div>
+    <div class="expertise-content" id="tab-branding">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:800;margin-bottom:16px">Shaping memorable brand identities</h3>
+        <p class="expertise-desc">A brand is more than a logo — it's a promise. I help startups and businesses craft cohesive visual identities that resonate with their audience and stand out in their market.</p>
+      </div>
+      <img src="https://devrajchatribin.com/_next/image?url=%2Fimages%2Fbranding.avif&w=1200&q=75" alt="Branding" loading="lazy"/>
+    </div>
+  </section>
+
+  <!-- Skills Marquee -->
+  <div style="overflow:hidden;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="skills-row">
+      <div class="skills-track" id="skills1">
+        <!-- populated by JS -->
+      </div>
+    </div>
+    <div class="skills-row" style="margin-top:12px">
+      <div class="skills-track reverse" id="skills2"></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <p class="section-label">Testimonials</p>
+    <h2 class="section-title">What others<span>say</span></h2>
+    <p style="color:var(--muted);margin-bottom:40px;margin-top:-40px">I've worked with some amazing people over the years, here is what they have to say about me.</p>
+    <div class="testimonials-grid" id="testimonials-grid"></div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-badge">Available for work</div>
+    <h2>Let's create your<br/>next big idea.</h2>
+    <a class="btn btn-primary" onclick="navigate('contact')">Contact Me →</a>
+  </div>
+
+  <footer>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com/in/abhishek-sharma/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/abhishek-sharma" target="_blank">GitHub</a>
+      <a href="https://www.instagram.com/abhishek_sharma/" target="_blank">Instagram</a>
+      <a href="mailto:abhishek@example.com">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Abhishek Sharma. All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <div class="cta-badge" style="margin-bottom:20px">A creative developer & digital designer</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:20px">Building impactful, mission-focused websites</h1>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:32px">I collaborate with brands globally to design impactful, mission-focused websites that drive results and achieve business goals.</p>
+      <a class="btn btn-primary" href="#">My Resume ↗</a>
+    </div>
+    <div class="about-hero-img">
+      <img src="https://devrajchatribin.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero.0uhybhrq2kj89.webp&w=828&q=75" alt="Abhishek Sharma"/>
+      <div class="rotating-badge">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#e8ff47" opacity="0.1" stroke="#e8ff47" stroke-width="1"/>
+          <path id="textPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
+          <text fill="#e8ff47" font-size="10" font-family="Inter" font-weight="600" letter-spacing="3">
+            <textPath href="#textPath">ABHISHEK SHARMA • SOFTWARE ENGINEER •</textPath>
+          </text>
+          <text x="50" y="66" text-anchor="middle" fill="#e8ff47" font-size="18">✦</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills strip -->
+  <div style="overflow:hidden;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="skills-row"><div class="skills-track" id="about-skills1"></div></div>
+    <div class="skills-row" style="margin-top:12px"><div class="skills-track reverse" id="about-skills2"></div></div>
+  </div>
+
+  <!-- Experience -->
+  <section class="section">
+    <p class="section-label">Work History</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="experience-items">
+      <div class="exp-item">
+        <div>
+          <div class="exp-title">OneShield Software</div>
+          <div class="exp-company">Software Engineer @ OneShield Software</div>
+        </div>
+        <div class="exp-period">Aug 2022 — Present</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-title">Design and Code</div>
+          <div class="exp-company">Founder @ Design and Code</div>
+        </div>
+        <div class="exp-period">Jan 2021 — Present</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-title">BlackboxAI</div>
+          <div class="exp-company">Design Engineer @ BlackboxAI</div>
+        </div>
+        <div class="exp-period">Feb 2025 — Mar 2025</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-title">Social3</div>
+          <div class="exp-company">UI/UX Designer @ Social3</div>
+        </div>
+        <div class="exp-period">Aug 2022 — Sep 2023</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Process -->
+  <section class="section" style="padding-top:0">
+    <p class="section-label">Steps I follow</p>
+    <h2 class="section-title">My Design<span>Process</span></h2>
+    <div class="process-grid">
+      <div class="process-item">
+        <div class="process-num">01.</div>
+        <div class="process-title">Strategize</div>
+        <p class="process-desc">To create something awesome, one must first talk about the details. Planning is essential.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">02.</div>
+        <div class="process-title">Wireframe</div>
+        <p class="process-desc">After hashing out the details of the website, it's easy to throw the ideas onto pen & paper.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">03.</div>
+        <div class="process-title">Design</div>
+        <p class="process-desc">The most fun part of all — adding pizzazz to the wireframes and bringing it to life.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">04.</div>
+        <div class="process-title">Development</div>
+        <p class="process-desc">The design may be final but it needs to be functional and practical. Development is key.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">05.</div>
+        <div class="process-title">Quality Assurance</div>
+        <p class="process-desc">Website load times, SEO, file optimization, etc., weigh in to the quality of the site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="section" style="padding-top:0">
+    <p class="section-label">Awards</p>
+    <h2 class="section-title">Awards &amp; <span>Recognition</span></h2>
+    <ul class="awards-list">
+      <li class="award-item"><span class="award-name">Star Performer of the Year</span><span class="award-date">May 2021</span></li>
+      <li class="award-item"><span class="award-name">Best Beginner Hack</span><span class="award-date">Apr 2021</span></li>
+      <li class="award-item"><span class="award-name">Sketch Webpage Contest Winner</span><span class="award-date">Nov 2020</span></li>
+      <li class="award-item"><span class="award-name">Best Space App Winner</span><span class="award-date">Sep 2021</span></li>
+    </ul>
+  </section>
+
+  <!-- Community -->
+  <section class="section" style="padding-top:0">
+    <p class="section-label">Community Work</p>
+    <h2 class="section-title">Building a <span>Tech Community</span></h2>
+    <p style="color:var(--muted);line-height:1.8;max-width:700px;margin-bottom:40px">I founded Design & Code which is a global community with a mission to connect designers and developers to create a happy community eager to learn, innovate and grow together. We welcome all designers and developers: beginners, intermediates, and experts willing to learn together.</p>
+    <div class="community-stats">
+      <div class="stat-box"><div class="stat-num">5k+</div><div class="stat-label">Community Members</div></div>
+      <div class="stat-box"><div class="stat-num">20+</div><div class="stat-label">Events Conducted</div></div>
+      <div class="stat-box"><div class="stat-num">3+</div><div class="stat-label">Years</div></div>
+    </div>
+    <div class="community-perks">
+      <div class="perk-card"><div class="perk-title">Mentoring</div><p class="perk-desc">Get connected with a mentor that will help you pave your career path.</p></div>
+      <div class="perk-card"><div class="perk-title">Opportunities</div><p class="perk-desc">Get internships and job opportunities and gain experience while you learn.</p></div>
+      <div class="perk-card"><div class="perk-title">Free Resources</div><p class="perk-desc">Get free resources related to designing and development from the community.</p></div>
+      <div class="perk-card"><div class="perk-title">Help & Reviews</div><p class="perk-desc">Get your portfolio and projects reviewed by industry experts and mentors.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-badge">Available for work</div>
+    <h2>Let's create your<br/>next big idea.</h2>
+    <a class="btn btn-primary" onclick="navigate('contact')">Contact Me →</a>
+  </div>
+  <footer>
+    <div class="footer-social">
+      <a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Abhishek Sharma. All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- ===== PROJECTS PAGE ===== -->
+<div class="page" id="page-projects">
+  <section class="section" style="padding-top:140px">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Creating next level<br/><span>digital products</span></h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('development',this)">Development</button>
+      <button class="filter-btn" onclick="filterProjects('design',this)">Design</button>
+      <input class="search-box" type="text" placeholder="Search projects..." oninput="searchProjects(this.value)"/>
+    </div>
+    <div class="projects-grid" id="all-projects"></div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-badge">Available for work</div>
+    <h2>Let's create your<br/>next big idea.</h2>
+    <a class="btn btn-primary" onclick="navigate('contact')">Contact Me →</a>
+  </div>
+  <footer>
+    <div class="footer-social">
+      <a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Abhishek Sharma. All rights reserved.</span>
+  </footer>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <p class="section-label">FAQs</p>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:60px">Have<br/><span style="color:var(--accent)">Questions?</span></h1>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span style="color:var(--muted);font-size:0.85rem;font-family:var(--font-body);font-weight:400;margin-right:auto">01.</span>&nbsp;&nbsp;What is your current role?
+          <span>+</span>
+        </div>
+        <div class="faq-answer"><p>I'm currently working as a Software Engineer at OneShield Software, where I contribute to building enterprise-grade insurance software. I'm also the founder of Design & Code, a community connecting designers and developers worldwide.</p></div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span style="color:var(--muted);font-size:0.85rem;font-family:var(--font-body);font-weight:400;margin-right:auto">02.</span>&nbsp;&nbsp;How much does it cost for a high performing website?
+          <span>+</span>
+        </div>
+        <div class="faq-answer"><p>The cost varies depending on the scope, complexity, and timeline of the project. A simple landing page starts from a few hundred dollars, while a full-featured web application can range significantly higher. I provide a detailed quote after understanding your requirements.</p></div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span style="color:var(--muted);font-size:0.85rem;font-family:var(--font-body);font-weight:400;margin-right:auto">03.</span>&nbsp;&nbsp;How long will the work take from start to finish?
+          <span>+</span>
+        </div>
+        <div class="faq-answer"><p>Timelines depend on the project's scale. A simple landing page typically takes 1–2 weeks, while complex web applications can take 4–12 weeks. I always deliver on time and keep you updated throughout the process.</p></div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span style="color:var(--muted);font-size:0.85rem;font-family:var(--font-body);font-weight:400;margin-right:auto">04.</span>&nbsp;&nbsp;Are you available to join as full time?
+          <span>+</span>
+        </div>
+        <div class="faq-answer"><p>I'm currently open to discussing full-time opportunities that align with my skills and passion for design and development. Feel free to reach out via LinkedIn or email to start a conversation.</p></div>
+      </li>
+    </ul>
+
+    <!-- Contact form-like section -->
+    <div style="margin-top:80px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px">
+      <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:800;margin-bottom:8px">Get in touch</h2>
+      <p style="color:var(--muted);margin-bottom:36px">Reach out for projects, collaborations, or just to say hi.</p>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <input type="text" placeholder="Your Name" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;color:var(--text);font-family:var(--font-body);font-size:0.95rem;outline:none"/>
+        <input type="email" placeholder="Your Email" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;color:var(--text);font-family:var(--font-body);font-size:0.95rem;outline:none"/>
+        <textarea placeholder="Tell me about your project..." rows="5" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;color:var(--text);font-family:var(--font-body);font-size:0.95rem;outline:none;resize:vertical"></textarea>
+        <button class="btn btn-primary" style="align-self:flex-start">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-social">
+      <a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Abhishek Sharma. All rights reserved.</span>
+  </footer>
+</div>
+
+<script>
+// ---- NAVIGATION ----
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+page);
+  if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='projects')renderAllProjects('all');
+  if(page==='about')renderSkills(['about-skills1','about-skills2']);
+}
+
+// ---- TABS ----
+function showTab(id,btn){
+  document.querySelectorAll('.expertise-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ---- FAQ ----
+function toggleFaq(el){
+  const item=el.parentElement;
+  item.classList.toggle('open');
+}
+
+// ---- SKILLS DATA ----
+const skills=[
+  {name:'HTML',img:'https://devrajchatribin.com/skills/HTML.svg'},
+  {name:'CSS',img:'https://devrajchatribin.com/skills/CSS.svg'},
+  {name:'JavaScript',img:'https://devrajchatribin.com/skills/JavaScript.svg'},
+  {name:'TypeScript',img:'https://devrajchatribin.com/skills/TypeScript.svg'},
+  {name:'React.js',img:'https://devrajchatribin.com/skills/React.js.svg'},
+  {name:'Next.js',img:'https://devrajchatribin.com/skills/Next.js.svg'},
+  {name:'Angular',img:'https://devrajchatribin.com/skills/Angular.svg'},
+  {name:'Redux',img:'https://devrajchatribin.com/skills/Redux.svg'},
+  {name:'Node.js',img:'https://devrajchatribin.com/skills/Node.js.svg'},
+  {name:'Express.js',img:'https://devrajchatribin.com/skills/Express.js.svg'},
+  {name:'MySQL',img:'https://devrajchatribin.com/skills/MySQL.svg'},
+  {name:'MongoDB',img:'https://devrajchatribin.com/skills/MongoDB.svg'},
+  {name:'PostgreSQL',img:'https://devrajchatribin.com/skills/PostgreSQL.svg'},
+  {name:'Docker',img:'https://devrajchatribin.com/skills/Docker.svg'},
+  {name:'Firebase',img:'https://devrajchatribin.com/skills/Firebase.svg'},
+  {name:'AWS',img:'https://devrajchatribin.com/skills/AWS.svg'},
+  {name:'GSAP',img:'https://devrajchatribin.com/skills/GSAP.svg'},
+  {name:'Figma',img:'https://devrajchatribin.com/skills/Figma.svg'},
+  {name:'Tailwind CSS',img:'https://devrajchatribin.com/skills/TailwindCSS.svg'},
+  {name:'GIT',img:'https://devrajchatribin.com/skills/GIT.svg'},
+  {name:'Framer Motion',img:'https://devrajchatribin.com/skills/FramerMotion.svg'},
+  {name:'Cypress',img:'https://devrajchatribin.com/skills/Cypress.svg'},
+];
+
+function skillChip(s){
+  return `<div class="skill-chip"><img src="${s.img}" alt="${s.name}" loading="lazy"/>${s.name}</div>`;
+}
+
+function renderSkills(ids){
+  const half=Math.ceil(skills.length/2);
+  const row1=skills.slice(0,half);
+  const row2=skills.slice(half);
+  // duplicate for seamless loop
+  const ids0=ids[0],ids1=ids[1];
+  const t1=document.getElementById(ids0);
+  const t2=document.getElementById(ids1);
+  if(t1)t1.innerHTML=[...row1,...row1].map(skillChip).join('');
+  if(t2)t2.innerHTML=[...row2,...row2].map(skillChip).join('');
+}
+renderSkills(['skills1','skills2']);
+
+// ---- PROJECTS DATA ----
+const projects=[
+  {title:'Aora',tags:['Development'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Faora.webp&w=800&q=75'},
+  {title:'Code Screenshot',tags:['Development','Design'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fcodescreenshot.webp&w=800&q=75'},
+  {title:'iPhone 15 Pro',tags:['Development','Design'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fiphone.webp&w=800&q=75'},
+  {title:'Ochi Design',tags:['Development','Design'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fochidesign.webp&w=800&q=75'},
+  {title:'Snapalyzer',tags:['Development','Design'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fsnapalyzer.webp&w=800&q=75'},
+  {title:'Veni Labs',tags:['Design'],year:'2024',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fveni-labs.webp&w=800&q=75'},
+  {title:'CrossKnot Hacks',tags:['Design'],year:'2023',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fcrossknot-hacks.webp&w=800&q=75'},
+  {title:'Dharpan AI',tags:['Design'],year:'2023',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fdharpan.webp&w=800&q=75'},
+  {title:'Collabxweb',tags:['Development','Design'],year:'2022',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fcollabxweb.webp&w=800&q=75'},
+  {title:'Design & Code Community',tags:['Development','Design'],year:'2022',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fdesignandcode.webp&w=800&q=75'},
+  {title:'Hacking Heist',tags:['Development','Design'],year:'2022',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fhackingheist.webp&w=800&q=75'},
+  {title:'Peace in Space',tags:['Development','Design'],year:'2022',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fpeaceinspace.webp&w=800&q=75'},
+  {title:'Roomie',tags:['Design'],year:'2022',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Froomie.webp&w=800&q=75'},
+  {title:'Attendance Management System',tags:['Design'],year:'2021',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fattendancemanager.webp&w=800&q=75'},
+  {title:'GirlScript Goa',tags:['Development','Design'],year:'2021',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fgirlscriptgoa.webp&w=800&q=75'},
+  {title:'IndiCov',tags:['Development','Design'],year:'2021',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Findicov.webp&w=800&q=75'},
+  {title:'Instagram Redesign',tags:['Design'],year:'2021',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Finstagram-redesign.webp&w=800&q=75'},
+  {title:'OnTrack',tags:['Development','Design'],year:'2020',img:'https://devrajchatribin.com/_next/image?url=%2Fprojects%2Fontrack.webp&w=800&q=75'},
+];
+
+let currentFilter='all', currentSearch='';
+
+function renderAllProjects(filter,search=''){
+  const grid=document.getElementById('all-projects');
+  if(!grid)return;
+  const filtered=projects.filter(p=>{
+    const matchFilter=filter==='all'||p.tags.map(t=>t.toLowerCase()).includes(filter);
+    const matchSearch=!search||p.title.toLowerCase().includes(search.toLowerCase());
+    return matchFilter&&matchSearch;
+  });
+  grid.innerHTML=filtered.map(p=>`
+    <div class="project-card">
+      <img src="${p.img}" alt="${p.title}" loading="lazy"/>
+      <div class="project-card-body">
+        <div class="project-card-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="project-card-title">${p.title}</div>
+        <div class="project-card-year">${p.year}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProjects(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAllProjects(currentFilter,currentSearch);
+}
+
+function searchProjects(v){
+  currentSearch=v;
+  renderAllProjects(currentFilter,currentSearch);
+}
+
+// ---- TESTIMONIALS ----
+const testimonials=[
+  {name:'Vritika Naik',role:'Regional Head @GirlScript',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fvritika-naik.webp&w=256&q=75',text:"I am amazed at Abhishek's ability to create intriguing designs. At GirlScript, Abhishek not only worked with graphic designing but also designed the UI and contributed to the front end of the website. His work ethics are immaculate."},
+  {name:'Amrit Raj',role:'Senior Developer @Ignite Solutions',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Famrit-raj.webp&w=256&q=75',text:"I had the pleasure of collaborating with Abhishek on a project where his exceptional UI/UX skills truly shone. Abhishek's design proficiency is remarkable, consistently delivering top-notch work."},
+  {name:'Divya Walia',role:'Senior Java Developer @Nagarro',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fdivya-walia.webp&w=256&q=75',text:"I am writing to highly recommend Abhishek for any Java fullstack role. He has consistently demonstrated strong technical skills and a collaborative attitude."},
+  {name:'Elavarasan Muthuvalavan',role:'Technical Lead @Ignite Solutions',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Felavarasan-muthuvalavan.webp&w=256&q=75',text:"I had the pleasure of working alongside Abhishek, who is an exceptional professional with an impressive command of Angular Templates and CSS3."},
+  {name:'Gaurav Kerkar',role:'Software Engineer @OneShield',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fgaurav-kerkar.webp&w=256&q=75',text:"I highly recommend Abhishek Sharma for anyone seeking a talented software engineer with a strong expertise in Angular. His profound understanding of UI development has consistently elevated our projects."},
+  {name:'Chinmay Pendse',role:'Senior Software Engineer @OneShield',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fchinmay-pendse.webp&w=256&q=75',text:"I have had the privilege of mentoring Abhishek for over a year. He possesses exceptional UI/UX skills, demonstrating an impressive ability to empathize with users."},
+  {name:'Praveen Kumar',role:'Full Stack Developer | ReactJS Specialist | YouTuber',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fpraveen-science.webp&w=256&q=75',text:"Abhishek is not only a great designer but also a community guy. One of the best folks for development and design combined."},
+  {name:'Aman Tyagi',role:'UI/UX Designer @BrainAlive',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Faman-tyagi.webp&w=256&q=75',text:"When it comes to design, I can only think of Abhishek. He is an innovative and very creative UI/UX Designer as well as an excellent developer."},
+  {name:'Trusha Neogi',role:'UI/UX Design Intern @Hexcoderz',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Ftrusha-neogi.webp&w=256&q=75',text:"Abhishek is not only an exceptional UI/UX designer but also a proficient developer! His projects are impressive and indicate how good his UX skills are."},
+  {name:'Nijin Nazar',role:'SDE Intern @CuriousJr',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fnijin-nazar.webp&w=256&q=75',text:"I came to know about Abhishek as a Web Designer and Content Creator. He is an awesome UI/UX Designer and Web Developer with a lot of modern creative ideas."},
+  {name:'Ankita Sahu',role:'Google Crowdsource Influencer',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fankita-sahu.webp&w=256&q=75',text:"What makes Abhishek stand out the most is his passion and dedication! He has been a great mentor and co-ordinator."},
+  {name:'Vipula Sail',role:'Google DSC Lead | Engage Mentee @Microsoft',img:'https://devrajchatribin.com/_next/image?url=%2Ftestimonials%2Fvipula-sail.webp&w=256&q=75',text:"Abhishek's UX design skills are on par with professionals. His projects speak volumes of his talent and his mastery in the UX domain."},
+];
+
+function renderTestimonials(){
+  const grid=document.getElementById('testimonials-grid');
+  if(!grid)return;
+  grid.innerHTML=testimonials.map(t=>`
+    <div class="testimonial-card">
+      <div class="testimonial-author">
+        <img src="${t.img}" alt="${t.name}" loading="lazy"/>
+        <div><div class="testimonial-name">${t.name}</div><div class="testimonial-role">${t.role}</div></div>
+      </div>
+      <p class="testimonial-text">${t.text}</p>
+    </div>
+  `).join('');
+}
+renderTestimonials();
+</script>
+
+
+
+
+
+
+
+
+
+
+<script src="js/balatro.js"></script>
+</body>
+
+</html>
